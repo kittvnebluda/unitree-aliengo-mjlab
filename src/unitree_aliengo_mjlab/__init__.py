@@ -1,0 +1,6 @@
+from pathlib import Path
+
+ALIENGO_SRC_PATH = Path(__file__).parent
+
+from unitree_aliengo_mjlab.unitree_aliengo.aliengo_constants import ALIENGO_ACTION_SCALE as ALIENGO_ACTION_SCALE
+from unitree_aliengo_mjlab.unitree_aliengo.aliengo_constants import get_aliengo_robot_cfg as get_aliengo_robot_cfg

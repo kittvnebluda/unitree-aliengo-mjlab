@@ -1,0 +1,33 @@
+[project]
+name = "unitree-aliengo-mjlab"
+version = "1.0.0"
+description = "Unitree Aliengo robot model and config (MJCF, actuators, collisions) for mjlab"
+readme = "README.md"
+license = "BSD-3-Clause"
+license-files = ["LICENSE", "LICENSES/*"]
+authors = [{ name = "Grigorii Sizikov", email = "kittnablude@gmail.com" }]
+requires-python = ">=3.10"
+dependencies = ["mjlab>=1.6.0"]
+
+[project.scripts]
+aliengo-view = "unitree_aliengo_mjlab.view:main"
+
+[project.urls]
+Repository = "https://github.com/kittvnebluda/unitree-aliengo-mjlab"
+
+[build-system]
+requires = ["uv_build>=0.12.23,<0.13.0"]
+build-backend = "uv_build"
+
+[tool.ruff]
+src = ["src"]
+line-length = 120
+
+[dependency-groups]
+dev = ["pybind11-stubgen>=3.0.0"]
+
+[tool.pyright]
+venvPath = "."
+venv = ".venv"
+ignore = ["./typings"]
+stubPath = "typings"
