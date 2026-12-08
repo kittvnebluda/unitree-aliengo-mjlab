@@ -9,12 +9,18 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          lfs: true # The meshes are in Git LFS
       - uses: astral-sh/setup-uv@v6
       - name: Check tag matches version
         run: |
           v=$(uv version --short)
           [ "${GITHUB_REF_NAME}" = "v$v" ] || { echo "tag ${GITHUB_REF_NAME} != v$v"; exit 1; }
       - run: uv build
+      - name: Check the wheel's model loads
+        run: |
+          unzip -q dist/*.whl -d /tmp/whl
+          uv run --no-project --with mujoco python -c "import mujoco; mujoco.MjModel.from_xml_path('/tmp/whl/unitree_aliengo_mjlab/unitree_aliengo/xmls/aliengo.xml')"
       - uses: actions/upload-artifact@v4
         with:
           name: dist
