@@ -44,6 +44,9 @@ are then set for a 10 Hz natural frequency and a damping ratio of 2.
 | Hip, thigh | 35.278 Nm | 20 rad/s | 9 | 0.0112 | 44.4 | 2.82 |
 | Calf | 44.4 Nm | 15.89 rad/s | 11.33 | 0.0171 | 67.4 | 4.29 |
 
+> [!NOTE]
+> The gear ratios are estimates, not measured values. Armature, kp and kd all depend on them.
+
 The rotor inertias and joint limits come from Unitree's official
 [`aliengo_description`](https://github.com/unitreerobotics/unitree_ros/tree/master/robots/aliengo_description).
 
