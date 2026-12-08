@@ -38,4 +38,6 @@ jobs:
           name: dist
           path: dist/
       - uses: astral-sh/setup-uv@v6
+      - name: Sign the files (PEP 740 attestations)
+        run: uvx pypi-attestations sign dist/*
       - run: uv publish
