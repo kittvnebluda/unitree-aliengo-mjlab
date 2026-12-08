@@ -9,7 +9,7 @@ It does not contain any tasks. Use it as the robot in your own mjlab task.
 ## Add it to your project
 
 ```bash
-uv add git+https://github.com/kittvnebluda/unitree-aliengo-mjlab
+uv add unitree-aliengo-mjlab
 ```
 
 Requires Python 3.10+ and mjlab 1.6+.
